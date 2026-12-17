@@ -871,6 +871,11 @@ namespace Assimp.Unmanaged
         /// The Aspect ratio.
         /// </summary>
         public float Aspect;
+
+        /// <summary>
+        /// Half the width of the orthographic view box, or zero for a perspective camera.
+        /// </summary>
+        public float OrthographicWidth;
     }
 
     /// <summary>

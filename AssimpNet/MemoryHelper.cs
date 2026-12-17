@@ -82,7 +82,7 @@ namespace Assimp
 
             //If the pointer is a void** we need to step by the pointer size, otherwise it's just a void* and step by the type size.
             int stride = (arrayOfPointers) ? IntPtr.Size : sizeofNative;
-            IntPtr nativeArray = (arrayOfPointers) ? AllocateMemory(managedArray.Length * IntPtr.Size) : AllocateMemory(managedArray.Length * sizeofNative);
+            IntPtr nativeArray = (arrayOfPointers) ? AllocateClearedMemory(managedArray.Length * IntPtr.Size) : AllocateClearedMemory(managedArray.Length * sizeofNative);
 
             for(int i = 0; i < managedArray.Length; i++)
             {
@@ -102,7 +102,7 @@ namespace Assimp
                     //If managed value is null, write out a NULL ptr rather than wasting our time here
                     if(managedValue != null)
                     {
-                        ptr = AllocateMemory(sizeofNative);
+                        ptr = AllocateClearedMemory(sizeofNative);
 
                         managedValue.ToNative(ptr, out nativeValue);
 
@@ -218,7 +218,7 @@ namespace Assimp
             if(managedArray == null || managedArray.Length == 0)
                 return IntPtr.Zero;
 
-            IntPtr ptr = AllocateMemory(SizeOf<T>() * managedArray.Length);
+            IntPtr ptr = AllocateClearedMemory(SizeOf<T>() * managedArray.Length);
 
             Write<T>(ptr, managedArray, 0, managedArray.Length);
 
@@ -307,8 +307,8 @@ namespace Assimp
 
             int sizeofNative = (managedValue.IsNativeBlittable) ? SizeOf<Native>() : MarshalSizeOf<Native>();
 
-            //Allocate memory
-            IntPtr ptr = AllocateMemory(sizeofNative);
+            //Cleared, so a field the native struct has and this one lacks reads as zero instead of heap garbage
+            IntPtr ptr = AllocateClearedMemory(sizeofNative);
 
             //Setup unmanaged data
             Native nativeValue;

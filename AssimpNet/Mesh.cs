@@ -672,6 +672,11 @@ namespace Assimp
             nativeValue.MorphMethod = m_morphMethod;
             nativeValue.AABB = m_boundingBox;
             nativeValue.TextureCoordsNames = IntPtr.Zero;
+            nativeValue.GaussianDC = IntPtr.Zero;
+            nativeValue.GaussianRest = IntPtr.Zero;
+            nativeValue.GaussianScal = IntPtr.Zero;
+            nativeValue.GaussianRot = IntPtr.Zero;
+            nativeValue.GaussianOpacity = IntPtr.Zero;
 
             if(nativeValue.NumVertices > 0)
             {

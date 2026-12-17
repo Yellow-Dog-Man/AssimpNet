@@ -641,6 +641,32 @@ namespace Assimp
     }
 
     /// <summary>
+    /// Defines how an animation channel interpolates between its keys. Mirrors aiAnimInterpolation.
+    /// </summary>
+    public enum AnimationInterpolation
+    {
+        /// <summary>
+        /// The value holds until the next key.
+        /// </summary>
+        Step = 0,
+
+        /// <summary>
+        /// Linear interpolation. Assimp's default for keys it creates.
+        /// </summary>
+        Linear = 1,
+
+        /// <summary>
+        /// Spherical linear interpolation.
+        /// </summary>
+        SphericalLinear = 2,
+
+        /// <summary>
+        /// Cubic spline interpolation.
+        /// </summary>
+        CubicSpline = 3
+    }
+
+    /// <summary>
     /// Defines the methods of mesh morphing supported.
     /// </summary>
     public enum MeshMorphingMethod

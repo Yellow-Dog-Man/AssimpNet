@@ -43,14 +43,31 @@ namespace Assimp
         public Quaternion Value;
 
         /// <summary>
+        /// How the channel interpolates from this key to the next (aiAnimInterpolation mInterpolation).
+        /// </summary>
+        public AnimationInterpolation Interpolation;
+
+        /// <summary>
         /// Constructs a new QuaternionKey.
         /// </summary>
         /// <param name="time">Time of the key.</param>
         /// <param name="rot">Quaternion rotation at the time frame.</param>
         public QuaternionKey(double time, Quaternion rot)
+            : this(time, rot, AnimationInterpolation.Linear)
+        {
+        }
+
+        /// <summary>
+        /// Constructs a new QuaternionKey with an interpolation mode.
+        /// </summary>
+        /// <param name="time">Time of the key.</param>
+        /// <param name="rot">Quaternion rotation at the time frame.</param>
+        /// <param name="interpolation">How the channel interpolates from this key to the next.</param>
+        public QuaternionKey(double time, Quaternion rot, AnimationInterpolation interpolation)
         {
             Time = time;
             Value = rot;
+            Interpolation = interpolation;
         }
 
         /// <summary>

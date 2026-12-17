@@ -43,14 +43,31 @@ namespace Assimp
         public Vector3D Value;
 
         /// <summary>
+        /// How the channel interpolates from this key to the next (aiAnimInterpolation mInterpolation).
+        /// </summary>
+        public AnimationInterpolation Interpolation;
+
+        /// <summary>
         /// Constructs a new VectorKey.
         /// </summary>
         /// <param name="time">The time of this key.</param>
         /// <param name="vector">The 3D vector value of this key.</param>
         public VectorKey(double time, Vector3D vector)
+            : this(time, vector, AnimationInterpolation.Linear)
+        {
+        }
+
+        /// <summary>
+        /// Constructs a new VectorKey with an interpolation mode.
+        /// </summary>
+        /// <param name="time">The time of this key.</param>
+        /// <param name="vector">The 3D vector value of this key.</param>
+        /// <param name="interpolation">How the channel interpolates from this key to the next.</param>
+        public VectorKey(double time, Vector3D vector, AnimationInterpolation interpolation)
         {
             Time = time;
             Value = vector;
+            Interpolation = interpolation;
         }
 
         /// <summary>

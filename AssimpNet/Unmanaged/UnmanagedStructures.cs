@@ -325,6 +325,31 @@ namespace Assimp.Unmanaged
         /// aiString[Max_Value], pointer to array of texture coordinate names. Max_Value is defined as <see cref="AiDefines.AI_MAX_NUMBER_OF_TEXTURECOORDS"/>.
         /// </summary>
         public IntPtr TextureCoordsNames;
+
+        /// <summary>
+        /// aiVector3D*, Gaussian splat DC colour coefficients per vertex. Null unless a splat format was imported.
+        /// </summary>
+        public IntPtr GaussianDC;
+
+        /// <summary>
+        /// ai_real*, Gaussian splat higher order spherical harmonic coefficients.
+        /// </summary>
+        public IntPtr GaussianRest;
+
+        /// <summary>
+        /// aiVector3D*, Gaussian splat scale per vertex.
+        /// </summary>
+        public IntPtr GaussianScal;
+
+        /// <summary>
+        /// aiColor4D*, Gaussian splat rotation per vertex.
+        /// </summary>
+        public IntPtr GaussianRot;
+
+        /// <summary>
+        /// ai_real*, Gaussian splat opacity per vertex.
+        /// </summary>
+        public IntPtr GaussianOpacity;
     }
 
     /// <summary>
@@ -717,6 +742,11 @@ namespace Assimp.Unmanaged
         /// aiMeshMorphAnim**, mesh morph animation channels. Each channel affects a single mesh. 
         /// </summary>
         public IntPtr MeshMorphChannels;
+
+        /// <summary>
+        /// aiMetadata*, optional animation metadata.
+        /// </summary>
+        public IntPtr Metadata;
     }
 
     /// <summary>
@@ -841,6 +871,11 @@ namespace Assimp.Unmanaged
         /// The Aspect ratio.
         /// </summary>
         public float Aspect;
+
+        /// <summary>
+        /// Half the width of the orthographic view box, or zero for a perspective camera.
+        /// </summary>
+        public float OrthographicWidth;
     }
 
     /// <summary>

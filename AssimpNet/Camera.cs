@@ -42,6 +42,7 @@ namespace Assimp
         private float m_clipPlaneNear;
         private float m_clipPlaneFar;
         private float m_aspectRatio;
+        private float m_orthographicWidth;
 
         /// <summary>
         /// Gets or sets the name of the camera. This corresponds to a node in the
@@ -178,6 +179,21 @@ namespace Assimp
         }
 
         /// <summary>
+        /// Gets or sets half the width of the orthographic view box. Zero means a perspective camera. The default value is zero.
+        /// </summary>
+        public float OrthographicWidth
+        {
+            get
+            {
+                return m_orthographicWidth;
+            }
+            set
+            {
+                m_orthographicWidth = value;
+            }
+        }
+
+        /// <summary>
         /// Gets a right-handed view matrix.
         /// </summary>
         public Matrix4x4 ViewMatrix
@@ -248,6 +264,7 @@ namespace Assimp
             nativeValue.ClipPlaneFar = m_clipPlaneFar;
             nativeValue.ClipPlaneNear = m_clipPlaneNear;
             nativeValue.Aspect = m_aspectRatio;
+            nativeValue.OrthographicWidth = m_orthographicWidth;
         }
 
         /// <summary>
@@ -264,6 +281,7 @@ namespace Assimp
             m_clipPlaneFar = nativeValue.ClipPlaneFar;
             m_clipPlaneNear = nativeValue.ClipPlaneNear;
             m_aspectRatio = nativeValue.Aspect;
+            m_orthographicWidth = nativeValue.OrthographicWidth;
         }
 
         /// <summary>

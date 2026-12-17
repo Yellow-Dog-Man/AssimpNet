@@ -233,7 +233,7 @@ namespace Assimp
             int sizeofNative = MemoryHelper.SizeOf<AiNode>();
 
             //Allocate the memory that will hold the node
-            IntPtr nodePtr = MemoryHelper.AllocateMemory(sizeofNative);
+            IntPtr nodePtr = MemoryHelper.AllocateClearedMemory(sizeofNative);
 
             //First fill the native struct
             AiNode nativeValue;

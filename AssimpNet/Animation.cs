@@ -212,6 +212,7 @@ namespace Assimp
             nativeValue.Channels = IntPtr.Zero;
             nativeValue.MeshChannels = IntPtr.Zero;
             nativeValue.MeshMorphChannels = IntPtr.Zero;
+            nativeValue.Metadata = IntPtr.Zero;
 
             if(nativeValue.NumChannels > 0)
                 nativeValue.Channels = MemoryHelper.ToNativeArray<NodeAnimationChannel, AiNodeAnim>(m_nodeChannels.ToArray(), true);
